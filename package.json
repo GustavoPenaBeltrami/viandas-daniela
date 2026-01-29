@@ -1,0 +1,24 @@
+{
+  "name": "viandas-app",
+  "version": "1.0.0",
+  "description": "Web app para pedidos de viandas semanales",
+  "main": "api/sendMail.js",
+  "scripts": {
+    "dev": "vercel dev",
+    "build": "vercel build",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "nodemailer": "^6.9.7"
+  },
+  "devDependencies": {},
+  "keywords": [
+    "viandas",
+    "comida",
+    "pedidos",
+    "menu"
+  ],
+  "author": "",
+  "license": "MIT"
+}

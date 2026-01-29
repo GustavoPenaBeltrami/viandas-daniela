@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Order Summary</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Tailwind Config -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec5b",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102216",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#182d21",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for a cleaner look */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #e5e7eb;
+            border-radius: 20px;
+        }
+
+        .dark .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #374151;
+        }
+    </style>
+</head>
+
+<body class="font-display bg-gray-100 dark:bg-gray-900 overflow-hidden h-screen w-full relative">
+    <!-- Mock Background Content (Simulating the app behind the modal) -->
+    <div aria-hidden="true" class="absolute inset-0 flex flex-col p-8 opacity-20 pointer-events-none">
+        <div class="w-full h-16 bg-white rounded-lg mb-8"></div>
+        <div class="grid grid-cols-3 gap-8">
+            <div class="h-64 bg-white rounded-lg"></div>
+            <div class="h-64 bg-white rounded-lg"></div>
+            <div class="h-64 bg-white rounded-lg"></div>
+            <div class="h-64 bg-white rounded-lg"></div>
+            <div class="h-64 bg-white rounded-lg"></div>
+            <div class="h-64 bg-white rounded-lg"></div>
+        </div>
+    </div>
+    <!-- Backdrop Overlay -->
+    <div class="absolute inset-0 bg-background-dark/40 backdrop-blur-sm z-40 transition-opacity"></div>
+    <!-- Slide-Over Panel -->
+    <div
+        class="absolute right-0 top-0 h-full w-full md:w-[480px] bg-background-light dark:bg-background-dark shadow-2xl z-50 flex flex-col border-l border-white/10 transition-transform transform translate-x-0">
+        <!-- Header -->
+        <header
+            class="flex items-center justify-between px-6 py-5 border-b border-gray-200 dark:border-gray-800 bg-surface-light dark:bg-background-dark shrink-0">
+            <h2 class="text-xl font-bold text-[#111813] dark:text-white tracking-tight">Tu Pedido Semanal</h2>
+            <button
+                class="flex items-center justify-center p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-gray-500 dark:text-gray-400">
+                <span class="material-symbols-outlined text-2xl">close</span>
+            </button>
+        </header>
+        <!-- Scrollable Content -->
+        <div class="flex-1 overflow-y-auto custom-scrollbar p-6">
+            <!-- Order List -->
+            <div class="space-y-8">
+                <!-- Day Group: Lunes -->
+                <div class="flex flex-col gap-4">
+                    <div class="flex items-center gap-2 text-[#111813] dark:text-white">
+                        <span class="material-symbols-outlined text-primary">calendar_today</span>
+                        <h3 class="text-base font-bold">Lunes, 14 Oct</h3>
+                    </div>
+                    <!-- Item 1 -->
+                    <div
+                        class="group flex items-center gap-4 bg-surface-light dark:bg-surface-dark p-3 rounded-xl border border-transparent hover:border-gray-200 dark:hover:border-gray-700 transition-all shadow-sm">
+                        <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-lg size-16 shrink-0"
+                            data-alt="Close up of delicious chicken curry with rice"
+                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBS3C0YnlTHPGJ4NaImOaxXlESEM9OMEPH7phFvueTnOykgk-0V9DlDGWSSjYxY3tLWZrhzNNK89p0zfcVSf5miOLX7JyRFTe8bI0SldNqCvDmk6Plw15726kn1HDybiTOvS08aQ3cy3s85yCqToY4yZQwBCmt4-VW0TrcSKxqPPV0ZIZntmtJiLB30VI3bb7cPLetgYURNRFT9X9PhrelYX9f-V2KsSzdDIDdmV5XtExe-e9rp9hj9i24HDD0kPiI5_UMSJEhyoyA");'>
+                        </div>
+                        <div class="flex flex-col flex-1 min-w-0">
+                            <p class="text-[#111813] dark:text-white text-sm font-semibold leading-tight truncate">Pollo
+                                al Curry con Arroz</p>
+                            <p class="text-[#61896f] dark:text-gray-400 text-xs mt-1">1 porción • Regular</p>
+                        </div>
+                        <div class="flex flex-col gap-2 shrink-0 items-end">
+                            <button class="text-gray-400 hover:text-red-500 transition-colors p-1">
+                                <span class="material-symbols-outlined text-xl">delete</span>
+                            </button>
+                            <span class="text-sm font-bold text-[#111813] dark:text-white">$12.50</span>
+                        </div>
+                    </div>
+                    <!-- Item 2 -->
+                    <div
+                        class="group flex items-center gap-4 bg-surface-light dark:bg-surface-dark p-3 rounded-xl border border-transparent hover:border-gray-200 dark:hover:border-gray-700 transition-all shadow-sm">
+                        <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-lg size-16 shrink-0"
+                            data-alt="Fresh green caesar salad bowl"
+                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD03rg_LSl98BseZinfXaP8f-3uTW7GFXAYNqKf61lSS-c-HuaUtSnfEjyid_SGQzzSWPjJmodCPQJ6Ofza_vzQr8WxAcOFrfH8S6uuXYDoI_VDlZI88SdVTP7Rvt4BSmGNJeiKNV6l1-oiZrfleSkSAOi09p5djdUTaYlrvnrSLWQQm4NjtjHODtYp-VqQbFHdGsTBCxKreJVOmNsRdB9lwxJ7np4zXumJeDxY_NgtEh2aXgeskpc6G-vtjxRGDRvn0WY0wycYl9g");'>
+                        </div>
+                        <div class="flex flex-col flex-1 min-w-0">
+                            <p class="text-[#111813] dark:text-white text-sm font-semibold leading-tight truncate">
+                                Ensalada César con Pollo</p>
+                            <p class="text-[#61896f] dark:text-gray-400 text-xs mt-1">1 porción • Sin crutones</p>
+                        </div>
+                        <div class="flex flex-col gap-2 shrink-0 items-end">
+                            <button class="text-gray-400 hover:text-red-500 transition-colors p-1">
+                                <span class="material-symbols-outlined text-xl">delete</span>
+                            </button>
+                            <span class="text-sm font-bold text-[#111813] dark:text-white">$10.00</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Day Group: Martes -->
+                <div class="flex flex-col gap-4 pt-2">
+                    <div class="flex items-center gap-2 text-[#111813] dark:text-white">
+                        <span class="material-symbols-outlined text-primary">calendar_today</span>
+                        <h3 class="text-base font-bold">Martes, 15 Oct</h3>
+                    </div>
+                    <!-- Item 3 -->
+                    <div
+                        class="group flex items-center gap-4 bg-surface-light dark:bg-surface-dark p-3 rounded-xl border border-transparent hover:border-gray-200 dark:hover:border-gray-700 transition-all shadow-sm">
+                        <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-lg size-16 shrink-0"
+                            data-alt="Grilled salmon fillet with vegetables"
+                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAaX8Y4A69k6JeliqoGNd_q9XXd3g9YIaPW4Vv1Ipg98PalmOX89u_AuX1lkJYLm_Q7BqX2_-2WFROc_tCMfXbv7nX2QsV4Z0dSxir1TAXJPQEKAfAwlwkBVL2sTQUNo2JitVfeg3nU2uRk9RC8udB6Ai4kyKUgMN_JikFp42LtdGXVmINO6ogwyr7hYZkczb9kYI1OlBfbQ7d5y3mRqGDDpbIJC1rt3b57J2Lf6m3qw0ziRoqMsjGCs7iAALjtY6B7-yHNv4-xtjs");'>
+                        </div>
+                        <div class="flex flex-col flex-1 min-w-0">
+                            <p class="text-[#111813] dark:text-white text-sm font-semibold leading-tight truncate">
+                                Salmón a la Parrilla</p>
+                            <p class="text-[#61896f] dark:text-gray-400 text-xs mt-1">1 porción • Extra limón</p>
+                        </div>
+                        <div class="flex flex-col gap-2 shrink-0 items-end">
+                            <button class="text-gray-400 hover:text-red-500 transition-colors p-1">
+                                <span class="material-symbols-outlined text-xl">delete</span>
+                            </button>
+                            <span class="text-sm font-bold text-[#111813] dark:text-white">$15.50</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- User Data Section -->
+            <div class="mt-10 pt-8 border-t border-gray-200 dark:border-gray-800">
+                <h3 class="text-lg font-bold text-[#111813] dark:text-white mb-6">Tus Datos</h3>
+                <div class="space-y-5">
+                    <div class="space-y-2">
+                        <label class="text-sm font-medium text-[#111813] dark:text-gray-300" for="name">Nombre
+                            Completo</label>
+                        <input
+                            class="w-full h-12 px-4 rounded-lg bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-700 text-[#111813] dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-shadow"
+                            id="name" placeholder="Ej. Ana García" type="text" />
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-sm font-medium text-[#111813] dark:text-gray-300" for="email">Email</label>
+                        <div class="relative">
+                            <input
+                                class="w-full h-12 px-4 rounded-lg bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 text-[#111813] dark:text-white focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-shadow"
+                                id="email" type="email" value="ana.garcia@example.com" />
+                            <div class="absolute right-3 top-1/2 -translate-y-1/2 text-primary pointer-events-none">
+                                <span class="material-symbols-outlined text-xl">check_circle</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Padding for scroll clearance above footer -->
+            <div class="h-8"></div>
+        </div>
+        <!-- Sticky Footer -->
+        <footer
+            class="bg-surface-light dark:bg-background-dark border-t border-gray-200 dark:border-gray-800 p-6 shrink-0 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)]">
+            <div class="flex items-center justify-between mb-6">
+                <span class="text-gray-500 dark:text-gray-400 text-sm font-medium">Total estimado</span>
+                <span class="text-2xl font-bold text-[#111813] dark:text-white">$38.00</span>
+            </div>
+            <div class="flex flex-col gap-3">
+                <button
+                    class="flex w-full items-center justify-center gap-3 bg-primary hover:bg-[#0fd651] text-[#052e12] h-14 rounded-xl font-bold text-base transition-all transform active:scale-[0.99] shadow-lg shadow-primary/20">
+                    <!-- Custom SVG for WhatsApp since Material Symbols doesn't have brand icons -->
+                    <svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z">
+                        </path>
+                    </svg>
+                    <span>Enviar por WhatsApp</span>
+                </button>
+                <button
+                    class="flex w-full items-center justify-center gap-3 bg-[#111813] hover:bg-[#252f28] dark:bg-white dark:hover:bg-gray-100 text-white dark:text-[#111813] h-12 rounded-xl font-bold text-sm transition-colors">
+                    <span class="material-symbols-outlined text-[20px]">mail</span>
+                    <span>Enviar por Email</span>
+                </button>
+            </div>
+        </footer>
+    </div>
+</body>
+
+</html>

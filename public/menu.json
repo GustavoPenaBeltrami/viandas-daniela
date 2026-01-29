@@ -1,0 +1,96 @@
+{
+  "priceLabel": "$6.500 por vianda",
+  "includes": "Todas las viandas incluyen bollito de pan",
+  "days": {
+    "monday": [
+      {
+        "id": "mon-1",
+        "name": "Bondiola con puré",
+        "description": "Bondiola con puré (mixto, papas o calabaza).",
+        "shortDesc": "Puré mixto, papas o calabaza",
+        "price": 6500,
+        "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400"
+      },
+      {
+        "id": "mon-2",
+        "name": "Tarta de espinaca y queso",
+        "description": "Tarta de espinaca y queso (vegetariano).",
+        "shortDesc": "Opción vegetariana",
+        "price": 6500,
+        "image": "https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=400"
+      }
+    ],
+    "tuesday": [
+      {
+        "id": "tue-1",
+        "name": "Milanesa de pollo con papas al horno",
+        "description": "Milanesa de pollo con papas al horno.",
+        "shortDesc": "Con papas al horno",
+        "price": 6500,
+        "image": "https://images.unsplash.com/photo-1558030006-450675393462?w=400"
+      },
+      {
+        "id": "tue-2",
+        "name": "Guiso de lentejas",
+        "description": "Guiso de lentejas (vegetariano).",
+        "shortDesc": "Opción vegetariana",
+        "price": 6500,
+        "image": "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=400"
+      }
+    ],
+    "wednesday": [
+      {
+        "id": "wed-1",
+        "name": "Albóndigas de carne y espinaca con arroz",
+        "description": "Albóndigas de carne y espinaca con arroz.",
+        "shortDesc": "Con arroz",
+        "price": 6500,
+        "image": "https://images.unsplash.com/photo-1598103442097-8b74394b95c6?w=400"
+      },
+      {
+        "id": "wed-2",
+        "name": "Canelones de espinaca y ricota con salsa boloñesa",
+        "description": "Canelones de espinaca y ricota con salsa boloñesa.",
+        "shortDesc": "Con salsa boloñesa",
+        "price": 6500,
+        "image": "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=400"
+      }
+    ],
+    "thursday": [
+      {
+        "id": "thu-1",
+        "name": "Lomito de cerdo salteado con puré",
+        "description": "Lomito de cerdo salteado con puré (mixto, papas o calabaza).",
+        "shortDesc": "Puré mixto, papas o calabaza",
+        "price": 6500,
+        "image": "https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=400"
+      },
+      {
+        "id": "thu-2",
+        "name": "Ensalada de fideos con atún",
+        "description": "Ensalada de fideos con atún.",
+        "shortDesc": "Con atún",
+        "price": 6500,
+        "image": "https://images.unsplash.com/photo-1628773822503-930a7eaecf80?w=400"
+      }
+    ],
+    "friday": [
+      {
+        "id": "fri-1",
+        "name": "Pollo salteado con papas a la crema",
+        "description": "Pollo salteado con papas a la crema.",
+        "shortDesc": "Con papas a la crema",
+        "price": 6500,
+        "image": "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=400"
+      },
+      {
+        "id": "fri-2",
+        "name": "Coliflor o brócoli gratinados con papas hervidas",
+        "description": "Coliflor o brócoli gratinados con papas hervidas (vegetariano).",
+        "shortDesc": "Opción vegetariana",
+        "price": 6500,
+        "image": "https://images.unsplash.com/photo-1628773822503-930a7eaecf80?w=400"
+      }
+    ]
+  }
+}

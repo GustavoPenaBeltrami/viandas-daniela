@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html class="light" lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Viandas - Pedidos Semanales</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+    rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#13ec5b",
+            "background-light": "#f6f8f6",
+            "background-dark": "#102216",
+          },
+          fontFamily: {
+            "display": ["Plus Jakarta Sans", "sans-serif"]
+          },
+          borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+        },
+      },
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#111813] dark:text-white w-screen h-screen overflow-hidden flex flex-col p-0 m-0">
+  <!-- Background Decoration (Optional abstract blur for modern feel) -->
+  <div
+    class="fixed top-[-20%] left-[-10%] w-[50%] h-[50%] rounded-full bg-primary/5 blur-[120px] pointer-events-none z-[-1]">
+  </div>
+  <div
+    class="fixed bottom-[-20%] right-[-10%] w-[40%] h-[40%] rounded-full bg-primary/10 blur-[100px] pointer-events-none z-[-1]">
+  </div>
+
+  <div id="app" class="w-screen h-screen flex items-center justify-center">
+    <!-- PANTALLA DE EMAIL (inicial) -->
+    <div id="emailScreen" class="screen email-screen w-screen h-screen bg-white dark:bg-[#1a2e22] overflow-hidden flex flex-col items-center justify-center transition-colors duration-200">
+      <!-- Header Section -->
+      <div class="px-6 pt-10 pb-4 flex flex-col items-center text-center w-full max-w-[480px]">
+        <h1 class="text-[#111813] dark:text-white tracking-tight text-[32px] font-bold leading-tight mb-3">
+          Viandas 🍽️
+        </h1>
+        <p class="text-[#637588] dark:text-[#a0b3a6] text-base font-normal leading-relaxed max-w-[320px]">
+          Descubre platillos frescos y saludables listos para ti. Ingresa tu email para comenzar.
+        </p>
+      </div>
+
+      <!-- Form Section -->
+      <div class="px-6 py-4 flex flex-col gap-6 w-full max-w-[480px]">
+        <!-- Name Input -->
+        <div class="flex flex-col gap-2">
+          <label class="text-[#111813] dark:text-white text-sm font-medium leading-normal ml-1" for="nameInput">
+            Nombre completo
+          </label>
+          <div class="relative group">
+            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+              <span class="material-symbols-outlined text-[#9ca3af] group-focus-within:text-primary">person</span>
+            </div>
+            <input
+              class="form-input flex w-full rounded-lg border border-[#e2e8f0] dark:border-[#2a4034] bg-white dark:bg-[#102216] px-4 py-3 pl-11 text-[#111813] dark:text-white placeholder:text-[#94a3b8] focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none text-base h-12 transition-all shadow-sm"
+              id="nameInputLogin" 
+              placeholder="Ej: Juan Pérez" 
+              type="text" 
+              value=""
+              required
+            />
+          </div>
+        </div>
+
+        <!-- Email Input -->
+        <div class="flex flex-col gap-2">
+          <label class="text-[#111813] dark:text-white text-sm font-medium leading-normal ml-1" for="emailInput">
+            Correo electrónico
+          </label>
+          <div class="relative group">
+            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+              <span class="material-symbols-outlined text-[#9ca3af] group-focus-within:text-primary">mail</span>
+            </div>
+            <input
+              class="form-input flex w-full rounded-lg border border-[#e2e8f0] dark:border-[#2a4034] bg-white dark:bg-[#102216] px-4 py-3 pl-11 text-[#111813] dark:text-white placeholder:text-[#94a3b8] focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none text-base h-12 transition-all shadow-sm"
+              id="emailInput" 
+              placeholder="tucorreo@ejemplo.com" 
+              type="email" 
+              value=""
+              required
+              autocomplete="email"
+            />
+          </div>
+          <ul id="emailSuggestions" class="email-suggestions"></ul>
+        </div>
+
+        <!-- Domain Chips -->
+        <div id="domainChips" class="flex gap-2 flex-wrap justify-start">
+          <button type="button"
+            class="flex h-8 items-center justify-center gap-x-2 rounded-full border border-[#e2e8f0] dark:border-[#2a4034] bg-transparent hover:bg-[#f1f5f9] dark:hover:bg-[#203628] px-3 transition-colors group cursor-pointer domain-chip"
+            data-domain="gmail.com">
+            <span
+              class="text-[#475569] dark:text-[#cbd5e1] text-xs font-medium leading-normal group-hover:text-[#111813] dark:group-hover:text-white">@gmail.com</span>
+          </button>
+          <button type="button"
+            class="flex h-8 items-center justify-center gap-x-2 rounded-full border border-[#e2e8f0] dark:border-[#2a4034] bg-transparent hover:bg-[#f1f5f9] dark:hover:bg-[#203628] px-3 transition-colors group cursor-pointer domain-chip"
+            data-domain="outlook.com">
+            <span
+              class="text-[#475569] dark:text-[#cbd5e1] text-xs font-medium leading-normal group-hover:text-[#111813] dark:group-hover:text-white">@outlook.com</span>
+          </button>
+          <button type="button"
+            class="flex h-8 items-center justify-center gap-x-2 rounded-full border border-[#e2e8f0] dark:border-[#2a4034] bg-transparent hover:bg-[#f1f5f9] dark:hover:bg-[#203628] px-3 transition-colors group cursor-pointer domain-chip"
+            data-domain="yahoo.com">
+            <span
+              class="text-[#475569] dark:text-[#cbd5e1] text-xs font-medium leading-normal group-hover:text-[#111813] dark:group-hover:text-white">@yahoo.com</span>
+          </button>
+        </div>
+
+        <!-- Action Button -->
+        <form id="emailForm" class="w-full">
+          <button type="submit"
+            class="flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 bg-[#111813] dark:bg-white text-white dark:text-[#111813] hover:bg-[#2a2f2b] dark:hover:bg-[#f0f0f0] transition-colors shadow-md mt-2 group">
+            <span
+              class="text-base font-bold leading-normal tracking-[0.015em] group-hover:text-primary transition-colors">Ver
+              Menú</span>
+            <span
+              class="material-symbols-outlined ml-2 text-lg group-hover:text-primary transition-colors group-hover:translate-x-1 duration-200">arrow_forward</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Footer / Help -->
+      <div class="px-6 pb-8 pt-2 flex justify-center w-full max-w-[480px] absolute bottom-0">
+        <a class="text-sm font-medium text-[#637588] dark:text-[#a0b3a6] hover:text-[#111813] dark:hover:text-white transition-colors flex items-center gap-1"
+          href="#">
+          <span class="material-symbols-outlined text-[16px]">help</span>
+          <span>¿Necesitas ayuda?</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- PANTALLA DE MENÚ -->
+    <div id="menuScreen" class="screen menu-screen hidden w-screen h-screen overflow-hidden flex flex-col">
+      <!-- Top Navigation Bar -->
+      <header class="sticky top-0 z-40 bg-white/90 dark:bg-background-dark/90 backdrop-blur-md border-b border-[#f0f4f2] dark:border-[#1e3a29]">
+        <div class="max-w-3xl mx-auto px-4 md:px-8 py-3 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="size-8 rounded-full bg-primary/20 flex items-center justify-center text-primary">
+              <span class="material-symbols-outlined text-xl">lunch_dining</span>
+            </div>
+            <h2 class="text-lg font-bold tracking-tight text-[#111813] dark:text-white">Viandas</h2>
+          </div>
+          <button id="logoutBtn" class="size-10 rounded-full flex items-center justify-center text-[#111813] dark:text-white hover:bg-[#f1f5f9] dark:hover:bg-[#203628] transition-colors font-bold text-xl" title="Cerrar sesión">
+            ✕
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content Area -->
+      <main class="flex-grow flex flex-col items-center w-full px-4 md:px-8 pb-32 pt-6 overflow-y-auto">
+        <div class="w-full max-w-3xl flex flex-col gap-6">
+          <!-- Page Heading -->
+          <div class="flex flex-col gap-1">
+            <h1 id="greeting" class="text-3xl md:text-4xl font-bold tracking-tight text-[#111813] dark:text-white"></h1>
+            <p id="currentDate" class="text-[#61896f] dark:text-[#8baea0] text-sm font-medium"></p>
+          </div>
+
+          <!-- Tabs -->
+          <div class="border-b border-[#dbe6df] dark:border-[#1e3a29]">
+            <div class="flex gap-8">
+              <button id="tabCurrent" data-week="current"
+                class="tab-btn relative pb-3 pt-2 text-[#111813] dark:text-white font-bold text-sm tracking-wide">
+                Esta semana
+                <span class="tab-indicator absolute bottom-0 left-0 w-full h-[3px] bg-[#111813] dark:bg-primary rounded-t-full"></span>
+              </button>
+              <button id="tabNext" data-week="next"
+                class="tab-btn relative pb-3 pt-2 text-[#61896f] dark:text-[#8baea0] font-bold text-sm tracking-wide hover:text-[#111813] dark:hover:text-white transition-colors">
+                Semana próxima
+              </button>
+            </div>
+          </div>
+
+          <!-- Menu Sections (generated dynamically) -->
+          <div id="menuContent" class="flex flex-col gap-6">
+            <!-- Los días se generarán dinámicamente aquí -->
+          </div>
+        </div>
+      </main>
+
+      <!-- Sticky Footer FAB -->
+      <div class="fixed bottom-0 left-0 right-0 z-50 p-6 bg-gradient-to-t from-white via-white to-transparent dark:from-background-dark dark:via-background-dark pointer-events-none flex justify-center">
+        <button id="orderBtn" class="pointer-events-auto bg-primary text-[#102216] w-full max-w-sm rounded-full py-4 px-8 font-bold text-lg shadow-lg shadow-green-900/20 hover:scale-[1.02] hover:shadow-xl active:scale-[0.98] transition-all flex items-center justify-center gap-3 hidden">
+          <span>HACER PEDIDO</span>
+          <span id="selectionCount" class="bg-[#102216] text-primary text-xs rounded-full px-2 py-1 min-w-[24px]">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- MODAL DE DESCRIPCIÓN -->
+    <div id="descriptionModal" class="modal hidden">
+      <div class="modal-content modal-small">
+        <button class="btn-close">✕</button>
+        <div id="descriptionContent" class="description-content"></div>
+      </div>
+    </div>
+
+    <!-- MODAL DE RESUMEN - Slide Over Panel -->
+    <div id="summaryModal" class="fixed inset-0 z-50 hidden">
+      <!-- Backdrop Overlay -->
+      <div class="absolute inset-0 bg-background-dark/40 backdrop-blur-sm"></div>
+      
+      <!-- Slide-Over Panel -->
+      <div class="absolute right-0 top-0 h-full w-full md:w-[480px] bg-background-light dark:bg-background-dark shadow-2xl flex flex-col border-l border-white/10 transition-transform transform translate-x-0">
+        <!-- Header -->
+        <header class="flex items-center justify-between px-6 py-5 border-b border-gray-200 dark:border-gray-800 bg-surface-light dark:bg-background-dark shrink-0">
+          <h2 class="text-xl font-bold text-[#111813] dark:text-white tracking-tight">Tu Pedido Semanal</h2>
+          <button class="btn-close flex items-center justify-center p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-gray-500 dark:text-gray-400">
+            <span class="material-symbols-outlined text-2xl">close</span>
+          </button>
+        </header>
+        
+        <!-- Scrollable Content -->
+        <div class="flex-1 overflow-y-auto custom-scrollbar p-6">
+          <!-- Order List -->
+          <div id="summaryItems" class="space-y-8">
+            <!-- Los ítems del resumen se generarán aquí -->
+          </div>
+          
+          <!-- User Data Section -->
+          <div class="mt-10 pt-8 border-t border-gray-200 dark:border-gray-800">
+            <h3 class="text-lg font-bold text-[#111813] dark:text-white mb-6">Tus Datos</h3>
+            <form id="orderForm" class="space-y-5">
+              <div class="space-y-2">
+                <label class="text-sm font-medium text-[#111813] dark:text-gray-300" for="summaryName">Nombre Completo</label>
+                <input 
+                  class="w-full h-12 px-4 rounded-lg bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-700 text-[#111813] dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-shadow" 
+                  id="summaryName" 
+                  placeholder="Ej. Ana García" 
+                  type="text"
+                  required
+                />
+              </div>
+              <div class="space-y-2">
+                <label class="text-sm font-medium text-[#111813] dark:text-gray-300" for="summaryEmail">Email</label>
+                <input 
+                  class="w-full h-12 px-4 rounded-lg bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-700 text-[#111813] dark:text-white focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-shadow" 
+                  id="summaryEmail" 
+                  type="email"
+                  required
+                />
+              </div>
+            </form>
+          </div>
+          
+          <!-- Padding for scroll clearance above footer -->
+          <div class="h-8"></div>
+        </div>
+        
+        <!-- Sticky Footer -->
+        <footer class="bg-surface-light dark:bg-background-dark border-t border-gray-200 dark:border-gray-800 p-6 shrink-0 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)]">
+          <div class="flex items-center justify-between mb-6">
+            <span class="text-gray-500 dark:text-gray-400 text-sm font-medium">Total</span>
+            <span id="totalCount" class="text-2xl font-bold text-[#111813] dark:text-white">$0</span>
+          </div>
+          <div class="flex flex-col gap-3">
+            <button type="button" id="whatsappBtn" class="flex w-full items-center justify-center gap-3 bg-primary hover:bg-[#0fd651] text-[#052e12] h-14 rounded-xl font-bold text-base transition-all transform active:scale-[0.99] shadow-lg shadow-primary/20">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+              </svg>
+              <span>Enviar por WhatsApp</span>
+            </button>
+            <button type="button" id="emailBtn" class="flex w-full items-center justify-center gap-3 bg-[#111813] hover:bg-[#252f28] dark:bg-white dark:hover:bg-gray-100 text-white dark:text-[#111813] h-12 rounded-xl font-bold text-sm transition-colors">
+              <span class="material-symbols-outlined text-[20px]">mail</span>
+              <span>Enviar por Email</span>
+            </button>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <!-- MODAL DE ÉXITO -->
+    <div id="successModal" class="modal hidden">
+      <div class="modal-content modal-small">
+        <div class="success-icon">✓</div>
+        <h2 class="modal-title">¡Pedido recibido!</h2>
+        <p id="successMessage" class="success-message"></p>
+        <button id="successBtn" class="btn btn-primary">Aceptar</button>
+      </div>
+    </div>
+
+    <!-- MODAL DE EDICIÓN DE EMAIL -->
+    <div id="editEmailModal" class="modal hidden">
+      <div class="modal-content modal-small">
+        <button class="btn-close">✕</button>
+        <h2 class="modal-title">Actualizar email</h2>
+        <form id="editEmailForm" class="order-form">
+          <div class="form-group">
+            <input 
+              type="email" 
+              id="newEmailInput" 
+              placeholder="nuevo@email.com" 
+              required
+            >
+          </div>
+          <button type="submit" class="btn btn-primary">Guardar</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
