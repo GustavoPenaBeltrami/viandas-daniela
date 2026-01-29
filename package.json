@@ -5,7 +5,7 @@
   "main": "api/sendMail.js",
   "scripts": {
     "dev": "vercel dev",
-    "build": "vercel build",
+    "build": "echo \"No build step\"",
     "start": "node server.js"
   },
   "dependencies": {
